@@ -3,6 +3,8 @@
 import express from "express";
 import pg from "pg";
 import path from "node:path";
+import fs from "node:fs";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const PORT = process.env.PORT || 3000;
@@ -11,6 +13,34 @@ const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 const app = express();
+app.disable("x-powered-by");
+
+// Security headers on every response. The CSP allows no third-party origins; the only inline script
+// allowed is the bootstrap in dist/index.html, by its hash (read once at startup).
+function inlineScriptHashes(file) {
+  if (!fs.existsSync(file)) return [];
+  const html = fs.readFileSync(file, "utf8");
+  return [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((m) => m[1]).filter((body) => body.trim())
+    .map((body) => `'sha256-${crypto.createHash("sha256").update(body).digest("base64")}'`);
+}
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${inlineScriptHashes(path.join(DIST, "index.html")).join(" ")}`.trim(),
+  "style-src 'self'", "img-src 'self' blob: data:", "font-src 'self'", "connect-src 'self'",
+  "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'",
+  "form-action 'self'", "frame-ancestors 'none'",
+].join("; ");
+app.use((_req, res, next) => {
+  res.set({
+    "Content-Security-Policy": CSP,
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  });
+  next();
+});
 app.use(express.json());
 app.use("/api", (_req, res, next) => {
   res.set("Cache-Control", "no-store");
@@ -223,7 +253,8 @@ app.use("/api", (err, _req, res, _next) => {
   const rejected = REJECTED[err.code];
   if (rejected) return res.status(rejected[0]).json({ error: rejected[1] });
   console.error(err);
-  res.status(500).json({ error: err.message });
+  // Details stay in the log; the client gets no database error text
+  res.status(500).json({ error: "something went wrong on the server" });
 });
 
 // ── Frontend (built by `npm run build`) ─────────────────────────────────────
