@@ -13,8 +13,8 @@ import { plainText, relativeAge, safeUrl, splitLinks } from "./text.js";
 
 const DIFFICULTIES = ["Easy", "Medium", "Hard", "Expert"];
 const DEV_TYPES = ["Manual", "Assisted"];
-const STATUSES = ["idea", "doing", "completed"];
-const STATUS_LABEL = { idea: "Idea", doing: "Doing", completed: "Completed" };
+const STATUSES = ["idea", "queued", "doing", "completed"];
+const STATUS_LABEL = { idea: "Idea", queued: "Queued", doing: "Doing", completed: "Completed" };
 const CONTENT_OPTIONS = ["Made", "Not made"];
 const PROJECT_FIELDS = ["name", "description", "difficulty", "dev_type", "status", "link", "has_content", "notes"];
 const VIEWS = ["backlog", "wheel", "board", "settings"];

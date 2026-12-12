@@ -2,8 +2,8 @@ typedef Json = Map<String, Object?>;
 
 const difficulties = ['Easy', 'Medium', 'Hard', 'Expert'];
 const devTypes = ['Manual', 'Assisted'];
-const statuses = ['idea', 'doing', 'completed'];
-const statusLabel = {'idea': 'Idea', 'doing': 'Doing', 'completed': 'Completed'};
+const statuses = ['idea', 'queued', 'doing', 'completed'];
+const statusLabel = {'idea': 'Idea', 'queued': 'Queued', 'doing': 'Doing', 'completed': 'Completed'};
 
 /// The fields a project change may carry (server/index.js PROJECT_FIELDS).
 const projectFields = ['name', 'description', 'difficulty', 'dev_type', 'status', 'link', 'has_content', 'notes'];

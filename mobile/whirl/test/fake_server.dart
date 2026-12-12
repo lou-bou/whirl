@@ -43,7 +43,7 @@ String? _text(Object? v) => v == null ? null : (v is String ? v : '$v');
 const _checks = {
   'difficulty': ['Easy', 'Medium', 'Hard', 'Expert'],
   'dev_type': ['Manual', 'Assisted'],
-  'status': ['idea', 'doing', 'completed'],
+  'status': ['idea', 'queued', 'doing', 'completed'],
 };
 
 /// Postgres boolean input.

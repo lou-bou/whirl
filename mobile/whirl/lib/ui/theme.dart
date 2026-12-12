@@ -18,6 +18,7 @@ abstract final class Brand {
   static const amber = Color(0xFFF5B82E);
   static const coral = Color(0xFFF2613F);
   static const teal = Color(0xFF2BB3A3);
+  static const violet = Color(0xFFA78BFA); // Queued only: not a logo colour
   static const ink = Color(0xFF1F2430);
   static const cream = Color(0xFFFFF4E0);
 }
@@ -41,6 +42,7 @@ class WhirlColors extends ThemeExtension<WhirlColors> {
   final List<BoxShadow> floatShadow;
 
   final Color idea = Brand.amber;
+  final Color queued = Brand.violet;
   final Color doing = Brand.coral;
   final Color completed = Brand.teal;
 
@@ -51,6 +53,7 @@ class WhirlColors extends ThemeExtension<WhirlColors> {
   final Color cta = Brand.coral;
 
   Color status(String s) => switch (s) {
+    'queued' => queued,
     'doing' => doing,
     'completed' => completed,
     _ => idea,

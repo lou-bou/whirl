@@ -6,11 +6,13 @@
   --brand-amber: #F5B82E;
   --brand-coral: #F2613F;
   --brand-teal:  #2BB3A3;
+  --brand-violet: #A78BFA; /* Queued only: not a logo colour */
   --brand-ink:   #1F2430;
   --brand-cream: #FFF4E0;
 
-  /* Status — the logo's three colors ARE the status system */
+  /* Status: the logo's three colors, plus violet for Queued */
   --status-idea:       var(--brand-amber);
+  --status-queued:     var(--brand-violet);
   --status-doing:      var(--brand-coral);
   --status-completed:  var(--brand-teal);
   --status-on-color:   var(--brand-ink);   /* text on any status fill */

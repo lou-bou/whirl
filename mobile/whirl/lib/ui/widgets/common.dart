@@ -9,6 +9,7 @@ import '../theme.dart';
 
 /// Each status has an icon as well as a colour, so it is never colour alone (DESIGN.md §3).
 IconData statusIcon(String status) => switch (status) {
+  'queued' => LucideIcons.hourglass,
   'doing' => LucideIcons.hammer,
   'completed' => LucideIcons.circleCheck,
   _ => LucideIcons.lightbulb,

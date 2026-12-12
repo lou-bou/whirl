@@ -1,6 +1,6 @@
 # Whirl
 
-A backlog of project ideas and a wheel that picks what to build next. Filter by category, difficulty, dev type, status or content, spin, and track each idea from Idea to Doing to Completed on a board.
+A backlog of project ideas and a wheel that picks what to build next. Filter by category, difficulty, dev type, status or content, spin, and track each idea from Idea to Queued to Doing to Completed on a board.
 
 Formerly Project Wheel. The repo folder, the `project-wheel` systemd service and the `wheel.boussaid.me` address kept the old name, because renaming them would mean changing the server setup.
 

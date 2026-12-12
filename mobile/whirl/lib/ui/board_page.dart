@@ -13,7 +13,7 @@ import 'widgets/common.dart';
 import 'widgets/drag.dart';
 import 'widgets/idea_card.dart';
 
-/// The Board (DESIGN.md §6.4): Idea, Doing and Completed, one column at a time, switched with
+/// The Board (DESIGN.md §6.4): Idea, Queued, Doing and Completed, one column at a time, switched with
 /// the tabs on top or by swiping. Hold a card, then drop it on a tab (or carry it to the screen
 /// edge to turn the page, and drop it in that column). The Board follows the card.
 class BoardPage extends ConsumerStatefulWidget {
@@ -206,7 +206,7 @@ class _BoardPageState extends ConsumerState<BoardPage> {
   }
 }
 
-/// Idea, Doing, Completed with their counts; the one under a carried card is outlined in its
+/// Idea, Queued, Doing, Completed with their counts; the one under a carried card is outlined in its
 /// status colour.
 class _Tabs extends StatelessWidget {
   const _Tabs({

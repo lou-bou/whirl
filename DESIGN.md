@@ -30,11 +30,14 @@ weight 700, `letter-spacing: -0.02em`, mark height = 1.2× cap height, gap `--sp
 
 Dark theme is the default. Light theme follows the OS or a manual toggle (`data-theme` on `<html>`).
 
-**Brand trio = status system.** This is the core idea — the logo's three colors are the three statuses:
+**Brand trio = status system.** This is the core idea — the logo's three colors are the three main statuses.
+Queued (picked to build next, not started) sits between Idea and Doing and uses violet, the only status color
+that isn't in the logo:
 
 | Status | Token | Hex | Icon (Tabler / Lucide) |
 |---|---|---|---|
 | Idea | `--status-idea` | #F5B82E amber | `bulb` |
+| Queued | `--status-queued` | #A78BFA violet | `hourglass` |
 | Doing | `--status-doing` | #F2613F coral | `hammer` |
 | Completed | `--status-completed` | #2BB3A3 teal | `circle-check` |
 
@@ -83,7 +86,7 @@ Mobile-first; main target is the installed PWA on a phone. Desktop gets a two-pa
    + the active filters as removable chips, so it's obvious what the pool is.
 3. **Spin result** — a sheet that rises after the wheel stops: project title in `--text-2xl`, category,
    difficulty, dev type, then two buttons: **Start building** (coral, sets status → Doing) and **Spin again** (ghost).
-4. **Board** — three columns Idea / Doing / Completed with the status color as a 4px top border on each
+4. **Board** — four columns Idea / Queued / Doing / Completed with the status color as a 4px top border on each
    column header. On mobile: a segmented control switches columns instead of horizontal scroll.
 5. **Idea detail / edit** — full-screen sheet on mobile, right pane on desktop. Fields: title, description
    (markdown), category, difficulty, dev type, status, links, notes.
@@ -189,7 +192,7 @@ Everything above is the brand kit's spec, unchanged. These are the choices made 
 
 **Added to reach the whole spec.**
 - *New idea:* a neutral button next to search, because coral is kept for Spin and Start building.
-- *Moving ideas on the Board:* drag a card to another column. On phones only one column shows, so you hold a card for 300ms, then drop it on the Idea, Doing or Completed tab, and the Board follows it there. A normal swipe still scrolls, and Esc cancels. Order inside a column stays alphabetical, because ideas have no saved position. The Status field in the detail screen does the same job without dragging, including from a keyboard.
+- *Moving ideas on the Board:* drag a card to another column. On phones only one column shows, so you hold a card for 300ms, then drop it on the Idea, Queued, Doing or Completed tab, and the Board follows it there. A normal swipe still scrolls, and Esc cancels. Order inside a column stays alphabetical, because ideas have no saved position. The Status field in the detail screen does the same job without dragging, including from a keyboard.
 - *Filters on the Wheel screen:* a Filters button opens a sheet, since the chip row lives on the Backlog.
 - *Settings:* theme (System, Light, Dark), the optional spin tick on touch devices that support vibration, and category management. From 900px wide it's two columns of cards, centred and at most 1000px wide, with Categories on the right because it's the long list.
 - *Desktop navigation:* in the header, next to the Spin button.

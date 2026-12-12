@@ -119,6 +119,7 @@ select option { background: var(--surface); }
 .tag-pending { border: 1px dashed var(--border); background: none; }
 
 .status-idea { --status: var(--status-idea); }
+.status-queued { --status: var(--status-queued); }
 .status-doing { --status: var(--status-doing); }
 .status-completed { --status: var(--status-completed); }
 .status-pill { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--status); color: var(--status-on-color); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: background-color var(--dur-med) var(--ease-out); }
@@ -186,6 +187,8 @@ select option { background: var(--surface); }
 .hint-desktop { display: none; }
 /* The tabs are the drop targets on phones, so they have to stay on screen in a long list */
 .board-switch { position: sticky; top: 0; z-index: 5; margin-bottom: var(--space-1); padding: var(--space-1) 0 var(--space-2); background: var(--bg); }
+/* Four tabs have to fit a 320px phone */
+.board-switch .segmented button { flex: auto; min-width: 0; padding: 0 var(--space-1); font-size: clamp(var(--text-xs), 3.6vw, var(--text-sm)); }
 .board { flex: 1; }
 .column { display: none; }
 .column.current { display: block; }
@@ -355,7 +358,7 @@ select option { background: var(--surface); }
   .drag-ghost .card-desc { display: block; }
   .drag-ghost .card-meta { display: flex; }
   /* Columns stretch to full height, so a short column is still easy to drop on */
-  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
   .column, .column.current { display: block; }
   .settings-screen { max-width: 62.5rem; margin-inline: auto; }
   .settings-grid { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--space-4); align-items: start; }

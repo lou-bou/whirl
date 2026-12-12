@@ -17,7 +17,7 @@ create table projects (
   description text,
   difficulty text check (difficulty in ('Easy', 'Medium', 'Hard', 'Expert')) not null default 'Medium',
   dev_type text check (dev_type in ('Manual', 'Assisted')) not null default 'Assisted',
-  status text check (status in ('idea', 'doing', 'completed')) not null default 'idea',
+  status text check (status in ('idea', 'queued', 'doing', 'completed')) not null default 'idea',
   link text,
   has_content boolean not null default false,
   notes text,
